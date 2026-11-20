@@ -58,7 +58,7 @@ Ten tasks use hash-based test samples. The two smallNORB tasks are split by obje
 
 ## 3. Expert checkpoints
 
-The 100 ViT-B/32 and 100 ViT-L/14 experts are hosted anonymously for review on the Hugging Face Hub. Each is the
+The 100 ViT-B/32 and 100 ViT-L/14 experts are hosted anonymously for review on the Hugging Face Hub (`<ANON_HF>/clip-vit-b32-100tasks`, `<ANON_HF>/clip-vit-l14-100tasks`). Each is the
 fine-tuned CLIP vision encoder in fp32 safetensors, with its `result.json` (split sizes, zero-shot and fine-tuned
 accuracy, training recipe):
 

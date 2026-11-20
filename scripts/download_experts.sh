@@ -8,8 +8,9 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 DEST=${BRR_EXPERTS:-$ROOT/experts}
 WHICH=${1:-b32}; shift || true
-declare -A REPO=([b32]=bmmv-9x2q7/clip-vit-b32-100tasks [l14]=bmmv-9x2q7/clip-vit-l14-100tasks)
-declare -A REV=([b32]=7be7198849b506d636b9c59f011290c7a2486ff0 [l14]=0a4b82b2f59e89603555e00fd2020daab24031ef)
+HF_NS=${BRR_HF_NAMESPACE:-"<ANON_HF>"}          # anonymous Hugging Face account hosting the experts for review
+declare -A REPO=([b32]=$HF_NS/clip-vit-b32-100tasks [l14]=$HF_NS/clip-vit-l14-100tasks)
+declare -A REV=([b32]="<REV_B32>" [l14]="<REV_L14>")   # pinned commits of the two repositories
 declare -A BASE=([b32]=openai/clip-vit-base-patch32 [l14]=openai/clip-vit-large-patch14)
 for bb in $([ "$WHICH" = all ] && echo b32 l14 || echo "$WHICH"); do
   out="$DEST/${REPO[$bb]#*/}"
