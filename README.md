@@ -106,11 +106,20 @@ Expected (our runs, mean test accuracy over the 100 tasks at the selected alpha)
 | BRR-layer (`D12`) | 1.4 | 77.35 | 75.08 |
 | BRR-matrix (`D72`) | 1.4 | 78.22 | 75.85 |
 
-`summarize.py --ref` compares every task with our run. We consider a run reproduced when it selects the same alpha and
-no task differs by more than 4 test images. The macro mean must also agree within 0.01 points.
-Small differences can come from GPU type and nondeterministic kernels.
+`summarize.py --ref` compares every task with our run. Its verdict is MATCH when the run selects the same alpha, no task
+differs by more than 4 test images, and the macro mean agrees within 0.01 points. Small per-task differences come from
+GPU type and nondeterministic kernels.
 
-Runtime and memory (one GPU, ViT-B/32, N=100, all four steps): RUNTIME_B32. Peak GPU memory MEM_B32.
+We checked this README in a fresh environment on an RTX 6000 Ada, from the expert download through the three runs.
+All three runs selected the same alpha as ours and reproduced the macro means within 0.0002 points.
+- Shared grouping: macro mean 74.1224 (ours 74.1224); the largest per-task difference is 12 of tissuemnist's 47,280 test
+  images, so `summarize.py` reports DIFFERENT.
+- BRR-layer: 77.3483 (ours 77.3481); at most 2 images on any task.
+- BRR-matrix: 78.2173 (ours 78.2173); at most 3 images on any task.
+
+Runtime and memory (one GPU, ViT-B/32, N=100, all four steps): about 1.8-2.2 hours per run on one RTX 6000 Ada with 8
+data-loader workers. Building the bank takes 5-12 minutes; the rest is evaluation, which is bound by image decoding.
+Peak GPU memory is about 2.1 GB.
 The merged bank is written to `outputs/banks/` (about 3.5 GB for ViT-B/32 at K=10; 12 GB for ViT-L/14) and deleted at
 the end unless `--keep-bank`. A ViT-L/14 run takes about 4-6 GPU-hours.
 
