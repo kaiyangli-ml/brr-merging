@@ -10,6 +10,7 @@ The repository contains:
 
 | Path | Contents |
 |---|---|
+| `TASKS_V3_100.csv` | the 100 tasks: source, revision, license, split sizes, expert and zero-shot test accuracy (B/32, L/14) |
 | `brr/groupings.py` | balanced random groupings: shared grouping (`D1`), BRR-layer (`D12`), BRR-matrix (`D72`) |
 | `brr/operators.py` | within-group operators: TA, TSV-M, Iso-CTS, ACE-Merging |
 | `brr/merge_eval.py` | merge, validation-based selection of alpha, test evaluation |
@@ -58,9 +59,19 @@ Ten tasks use hash-based test samples. The two smallNORB tasks are split by obje
 
 ## 3. Expert checkpoints
 
-The 100 ViT-B/32 and 100 ViT-L/14 experts are hosted anonymously for review on the Hugging Face Hub ([jhnb45C/clip-vit-b32-100tasks](https://huggingface.co/jhnb45C/clip-vit-b32-100tasks), [jhnb45C/clip-vit-l14-100tasks](https://huggingface.co/jhnb45C/clip-vit-l14-100tasks)). Each is the
-fine-tuned CLIP vision encoder in fp32 safetensors, with its `result.json` (split sizes, zero-shot and fine-tuned
-accuracy, training recipe):
+All 200 experts are hosted anonymously for review on the Hugging Face Hub:
+
+| Backbone | Repository | Pinned revision | Size |
+|---|---|---|---|
+| ViT-B/32 (100 experts) | [jhnb45C/clip-vit-b32-100tasks](https://huggingface.co/jhnb45C/clip-vit-b32-100tasks) | `c2f5437332f84d1a51d5857aaa757da8baa44e47` | 35.0 GB |
+| ViT-L/14 (100 experts) | [jhnb45C/clip-vit-l14-100tasks](https://huggingface.co/jhnb45C/clip-vit-l14-100tasks) | `803f5aa2689e68b5dc5b9e01583549302a2cf96d` | 121.3 GB |
+
+Each expert is the fine-tuned CLIP vision encoder (`<task>/vision_model/`, fp32 safetensors) with its `result.json`
+(split sizes, zero-shot and fine-tuned accuracy, training recipe). [TASKS_V3_100.csv](TASKS_V3_100.csv) lists, for every
+task, the dataset source, revision, license and split sizes, together with the expert and zero-shot test accuracy for both
+backbones. For five tasks whose published validation split replaced the earlier 10% holdout (pcam, dmlab,
+kitti_distance, eeg_seizure_spectrogram, person_presence), the ViT-L/14 `result.json` reports the validation size and accuracy
+on the earlier holdout. Their training and test sets are identical, and merging always uses the shipped splits.
 
 ```bash
 bash scripts/download_experts.sh b32            # 35 GB -> experts/clip-vit-b32-100tasks/<task>/vision_model/
