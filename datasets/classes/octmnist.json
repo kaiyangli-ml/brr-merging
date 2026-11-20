@@ -1,0 +1,12 @@
+{
+ "classnames": [
+  "choroidal neovascularization",
+  "diabetic macular edema",
+  "drusen",
+  "normal"
+ ],
+ "templates": [
+  "a photo of a {}"
+ ],
+ "source": "MedMNIST info.py"
+}

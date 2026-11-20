@@ -1,0 +1,17 @@
+{
+ "classnames": [
+  "adipose",
+  "background",
+  "debris",
+  "lymphocytes",
+  "mucus",
+  "smooth muscle",
+  "normal colon mucosa",
+  "cancer-associated stroma",
+  "colorectal adenocarcinoma epithelium"
+ ],
+ "templates": [
+  "a photo of a {}"
+ ],
+ "source": "MedMNIST info.py"
+}

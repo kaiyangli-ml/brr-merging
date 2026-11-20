@@ -1,0 +1,15 @@
+# Environment used for the results in the paper: Python 3.11, CUDA 12.6 (driver >= 560), Linux x86_64.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.7.1
+transformers==4.55.4
+tokenizers==0.21.4
+safetensors==0.8.0
+huggingface_hub==0.36.2
+numpy==1.26.4
+scipy==1.17.1
+pillow==12.3.0
+pyarrow==24.0.0
+datasets==5.0.0
+requests==2.34.2
+# TSV-M and Iso-CTS come from FusionBench; after installing, apply patches/fusion_bench_cuda_sync.diff (see README)
+fusion-bench==0.2.33

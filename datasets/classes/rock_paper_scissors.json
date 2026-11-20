@@ -1,0 +1,11 @@
+{
+ "classnames": [
+  "paper",
+  "rock",
+  "scissors"
+ ],
+ "templates": [
+  "a photo of a {}"
+ ],
+ "source": "data"
+}

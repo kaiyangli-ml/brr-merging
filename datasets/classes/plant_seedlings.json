@@ -1,0 +1,20 @@
+{
+ "classnames": [
+  "black grass",
+  "charlock",
+  "cleavers",
+  "common chickweed",
+  "common wheat",
+  "fat hen",
+  "loose silkybent",
+  "maize",
+  "scentless mayweed",
+  "shepherds purse",
+  "smallflowered cranesbill",
+  "sugar beet"
+ ],
+ "templates": [
+  "a photo of a {}"
+ ],
+ "source": "data"
+}

@@ -1,0 +1,10 @@
+{
+ "classnames": [
+  "normal",
+  "pneumonia"
+ ],
+ "templates": [
+  "a photo of a {}"
+ ],
+ "source": "MedMNIST info.py"
+}

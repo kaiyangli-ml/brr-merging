@@ -1,0 +1,110 @@
+--- a/fusion_bench/method/wudi/wudi.py
++++ b/fusion_bench/method/wudi/wudi.py
+@@ -57,6 +57,10 @@
+             new_vector[key] = new_vector[key].to(
+                 device=original_device, non_blocking=True
+             )
++    # fix: the non_blocking device -> host copies above may still be
++    # in flight here; wait for them before the caller reads the returned CPU tensors.
++    if torch.device(accelerator).type == "cuda":
++        torch.cuda.synchronize(accelerator)
+     return new_vector
+ 
+ 
+--- a/fusion_bench/method/isotropic_merging/iso_utils.py
++++ b/fusion_bench/method/isotropic_merging/iso_utils.py
+@@ -43,6 +43,10 @@
+             new_vector[key] = new_vector[key].to(
+                 device=original_device, non_blocking=True
+             )
++    # fix: the non_blocking device -> host copies above may still be
++    # in flight here; wait for them before the caller reads the returned CPU tensors.
++    if torch.device(accelerator).type == "cuda":
++        torch.cuda.synchronize(accelerator)
+     return new_vector
+ 
+ 
+@@ -159,6 +163,10 @@
+         )
+         new_vector[key] = new_vector[key].to(device=original_device, non_blocking=True)
+ 
++    # fix: the non_blocking device -> host copies above may still be
++    # in flight here; wait for them before the caller reads the returned CPU tensors.
++    if torch.device(accelerator).type == "cuda":
++        torch.cuda.synchronize(accelerator)
+     return new_vector
+ 
+ 
+--- a/fusion_bench/method/task_singular_vector/utils/TSVM_utils.py
++++ b/fusion_bench/method/task_singular_vector/utils/TSVM_utils.py
+@@ -201,6 +201,10 @@
+                     )
+                 )
+             new_vector[key] = new_vector[key].to(original_device, non_blocking=True)
++    # fix: the non_blocking device -> host copies above may still be
++    # in flight here; wait for them before the caller reads the returned CPU tensors.
++    if torch.device(accelerator).type == "cuda":
++        torch.cuda.synchronize(accelerator)
+     return new_vector
+ 
+ 
+@@ -306,6 +310,10 @@
+                     )
+                 )
+             new_vector[key] = new_vector[key].to(original_device, non_blocking=True)
++    # fix: the non_blocking device -> host copies above may still be
++    # in flight here; wait for them before the caller reads the returned CPU tensors.
++    if torch.device(accelerator).type == "cuda":
++        torch.cuda.synchronize(accelerator)
+     return new_vector
+ 
+ 
+@@ -419,9 +427,17 @@
+                 device=original_device, dtype=original_dtype, non_blocking=True
+             )
+             if return_single_task_models:
++                # fix: the clone below reads the CPU result of the
++                # non_blocking device -> host copy above; wait for it first.
++                if torch.device(accelerator).type == "cuda":
++                    torch.cuda.synchronize(accelerator)
+                 for i in range(num_tasks):
+                     single_task_models[i][key] = new_vector[key].clone()
+ 
++    # fix: the non_blocking device -> host copies above may still be
++    # in flight here; wait for them before the caller reads the returned CPU tensors.
++    if torch.device(accelerator).type == "cuda":
++        torch.cuda.synchronize(accelerator)
+     if not return_single_task_models:
+         return new_vector
+     else:
+@@ -518,6 +534,10 @@
+                 )
+             new_vector[key] = new_vector[key].to(original_device, non_blocking=True)
+ 
++    # fix: the non_blocking device -> host copies above may still be
++    # in flight here; wait for them before the caller reads the returned CPU tensors.
++    if torch.device(accelerator).type == "cuda":
++        torch.cuda.synchronize(accelerator)
+     return new_vector
+ 
+ 
+@@ -589,6 +609,10 @@
+                 )
+ 
+             new_vector[key] = new_vector[key].to(original_device, non_blocking=True)
++    # fix: the non_blocking device -> host copies above may still be
++    # in flight here; wait for them before the caller reads the returned CPU tensors.
++    if torch.device(accelerator).type == "cuda":
++        torch.cuda.synchronize(accelerator)
+     return new_vector
+ 
+ 
+@@ -668,4 +692,8 @@
+                 )
+ 
+             new_vector[key] = new_vector[key].to(original_device, non_blocking=True)
++    # fix: the non_blocking device -> host copies above may still be
++    # in flight here; wait for them before the caller reads the returned CPU tensors.
++    if torch.device(accelerator).type == "cuda":
++        torch.cuda.synchronize(accelerator)
+     return new_vector

@@ -1,0 +1,18 @@
+{
+ "classnames": [
+  "battery",
+  "biological",
+  "cardboard",
+  "clothes",
+  "glass",
+  "metal",
+  "paper",
+  "plastic",
+  "shoes",
+  "trash"
+ ],
+ "templates": [
+  "a photo of a {}"
+ ],
+ "source": "data"
+}
