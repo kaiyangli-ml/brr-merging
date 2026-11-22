@@ -1,4 +1,4 @@
-# Balanced Random Regrouping (BRR) for many-to-few model merging
+# Change Partners at Every Layer: Balanced Random Regrouping for Model Merging
 
 Code for the CLIP experiments of the paper.
 
